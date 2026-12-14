@@ -31,7 +31,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      XYRA_VERSION: ${{ inputs.version || '1.0.0' }}
+      XYRA_VERSION: ${{ inputs.version || format('1.0.{0}', github.run_number) }}
       XYRA_VERSION_CODE: ${{ github.run_number }}
     steps:
       - name: Get XyraWeb code
@@ -82,4 +82,6 @@ jobs:
           make_latest: false
           body: |
             XyraWeb for Android phones. Download it from https://angrypandaweb-blip.github.io/xyraweb-download/
-          files: out/XyraWeb-android.apk
+          files: |
+            out/XyraWeb-android.apk
+            out/XyraWeb-${{ env.XYRA_VERSION }}.apk
