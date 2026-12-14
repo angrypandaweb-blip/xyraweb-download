@@ -22,7 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.only == 'mac' && '["macos-latest"]' || '["windows-latest","macos-latest","ubuntu-latest"]') }}
+        # Mac is built on Linux (as .zip): GitHub's Mac machines are often too busy to start.
+        os: ${{ fromJSON(inputs.only == 'mac' && '["ubuntu-latest"]' || '["windows-latest","ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: Get XyraWeb code
@@ -38,15 +39,37 @@ jobs:
         run: npm pkg set version=${{ inputs.version }}
       - run: npm ci
       - name: Build installers
+        if: ${{ inputs.only != 'mac' }}
         run: npm run dist
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
+      - name: Build Mac app (Intel + Apple chip)
+        if: ${{ runner.os == 'Linux' }}
+        run: npx electron-builder --mac dir --x64 --arm64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - name: Install rcodesign (signs Mac apps on Linux)
+        if: ${{ runner.os == 'Linux' }}
+        run: cargo install apple-codesign --locked --quiet
+      - name: Sign and zip Mac apps
+        if: ${{ runner.os == 'Linux' }}
+        shell: bash
+        run: |
+          set -e
+          # Ad-hoc signature: Apple-chip Macs refuse to open apps with no signature at all.
+          for pair in "mac:x64" "mac-arm64:arm64"; do
+            dir="dist/${pair%%:*}"; arch="${pair##*:}"
+            rcodesign sign "$dir/XyraWeb.app"
+            (cd "$dir" && zip -qry "../XyraWeb-mac-$arch.zip" XyraWeb.app)
+          done
+          ls -la dist/*.zip
       - uses: actions/upload-artifact@v4
         with:
           name: installers-${{ matrix.os }}
           path: |
             dist/*.exe
             dist/*.dmg
+            dist/*.zip
             dist/*.AppImage
             dist/*.deb
           if-no-files-found: error
