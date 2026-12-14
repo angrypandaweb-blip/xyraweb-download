@@ -1,0 +1,36 @@
+.ad-hero { padding: 56px 20px 20px; }
+.pills { position: relative; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+.pills span { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
+.launch { position: relative; display: inline-block; max-width: 620px; padding: 12px 18px; border-radius: 14px; font-size: 15px;
+  background: rgba(37,99,235,.14); border: 1px solid rgba(56,189,248,.4); }
+.ad-main { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+.sec { font-size: 28px; margin: 50px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tier { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+.tier .medal { font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; }
+.bronze .medal { color: #d08b5b; } .silver .medal { color: #c9d1dc; } .gold .medal { color: #f5c542; }
+.tier.gold { border-color: rgba(245,197,66,.6); box-shadow: 0 0 0 3px rgba(245,197,66,.15); }
+.badge { position: absolute; top: -12px; right: 16px; background: #f5c542; color: #111; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
+.price { font-size: 38px; font-weight: 800; margin: 6px 0; } .price small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.tier ul { padding-left: 18px; margin: 4px 0 16px; color: var(--muted); font-size: 15px; flex: 1; }
+.enq { display: block; text-align: center; padding: 10px; border-radius: 22px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; margin-top: auto; }
+.gold .enq { background: linear-gradient(135deg, #f5c542, #d99a1a); color: #111; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.pkg { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; }
+.pkg h3 { margin: 0 0 6px; } .pkg p { color: var(--muted); font-size: 15px; margin: 0 0 12px; flex: 1; }
+.rows { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.rows b { color: var(--sky); white-space: nowrap; } .rows s { color: var(--muted); }
+.pkg .enq { margin-top: 12px; }
+.bundle { border-color: rgba(56,189,248,.45); }
+.plus { max-width: 520px; margin-top: 16px; }
+.steps { color: var(--muted); padding-left: 22px; } .steps b { color: var(--text); }
+.note { color: var(--muted); font-size: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; }
+.contact { margin: 50px auto 0; max-width: 560px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+.contact h2 { margin: 0 0 4px; } .contact > p { color: var(--muted); margin-top: 0; }
+.contact label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.contact input, .contact select, .contact textarea { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: #070a0f; color: var(--text); font: inherit; font-size: 16px; }
+.contact .cta { border: 0; cursor: pointer; width: 100%; }
+footer a { color: var(--muted); }
