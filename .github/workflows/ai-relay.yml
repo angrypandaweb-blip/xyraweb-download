@@ -1,0 +1,60 @@
+# Puts the Xyra AI relay online (Cloudflare Workers, free plan) and tells the app where it is.
+# Needs three repository secrets: ANTHROPIC_API_KEY, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+name: AI relay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ai-relay/**', '.github/workflows/ai-relay.yml']
+permissions:
+  contents: write
+concurrency: ai-relay
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secrets are there
+        id: check
+        run: |
+          missing=""
+          [ -n "$ANTHROPIC_API_KEY" ] || missing="$missing ANTHROPIC_API_KEY"
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          if [ -n "$missing" ]; then
+            echo "::warning::Xyra AI is not switched on yet. Missing secrets:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with: { node-version: 22 }
+      - name: Test and deploy the relay
+        if: steps.check.outputs.ready == 'true'
+        working-directory: ai-relay
+        run: |
+          npm ci --no-audit --no-fund
+          node test.js
+          npx wrangler deploy 2>&1 | tee deploy.log
+          printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY
+          url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          if [ -z "$url" ]; then echo "::error::Could not find the relay address. Open Workers & Pages in Cloudflare once so it makes your workers.dev address, then run this again."; exit 1; fi
+          echo "URL=$url" >> "$GITHUB_ENV"
+      - name: Tell XyraWeb where the relay is
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          printf '{\n  "endpoint": "%s/chat"\n}\n' "$URL" > ai.json
+          cat ai.json
+          if ! git diff --quiet -- ai.json || ! git ls-files --error-unmatch ai.json >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ai.json
+            git commit -m "Xyra AI relay address"
+            git push
+          fi

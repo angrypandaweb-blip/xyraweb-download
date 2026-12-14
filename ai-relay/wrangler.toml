@@ -1,0 +1,17 @@
+# Xyra AI relay: a small Cloudflare Worker (free plan) between XyraWeb and Claude.
+# The Anthropic key lives only here, as the secret ANTHROPIC_API_KEY. It is never in the app.
+name = "xyra-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+# Which Claude model answers. Change it here and re-run the "AI relay" workflow.
+MODEL = "claude-haiku-5-5"
+
+# At most 12 questions a minute from one internet address, so nobody can run up the bill.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 12, period = 60 }
