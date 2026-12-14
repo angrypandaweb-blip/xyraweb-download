@@ -9,6 +9,10 @@ on:
         description: 'Version number, e.g. 0.1.0'
         required: true
         default: '0.1.0'
+      only:
+        description: 'Build only one system (leave empty for all, or type mac)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -18,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        os: ${{ fromJSON(inputs.only == 'mac' && '["macos-latest"]' || '["windows-latest","macos-latest","ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: Get XyraWeb code
@@ -49,6 +53,8 @@ jobs:
 
   release:
     needs: build
+    # Publish whatever built, even if one system (often Mac) is still stuck in GitHub's queue.
+    if: ${{ !cancelled() || always() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
