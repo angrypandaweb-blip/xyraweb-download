@@ -1,0 +1,27 @@
+.tagdemo { font-size: 13px; color: var(--muted); border: 1px solid var(--border); border-radius: 12px; padding: 3px 10px; }
+.gd { max-width: 820px; margin: 0 auto; padding: 22px 16px 40px; }
+.qbox { display: flex; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 6px 6px 6px 18px;
+  box-shadow: 0 8px 40px rgba(37,99,235,.18); }
+.qbox:focus-within { border-color: var(--blue); }
+.qbox input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 17px; }
+.qbox button { border: 0; border-radius: 22px; width: 46px; height: 42px; background: linear-gradient(135deg, var(--blue), var(--sky)); font-size: 18px; cursor: pointer; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; margin-top: 22px; }
+.panel h2 { font-size: 20px; margin: 0 0 6px; } .panel p, .panel li { color: var(--muted); font-size: 15px; } .panel li b { color: var(--text); }
+.panel ol, .panel ul { padding-left: 20px; }
+.cxrow { display: flex; gap: 8px; margin: 10px 0; } .cxrow input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #070a0f; color: var(--text); font-size: 16px; }
+.cxrow .cta { padding: 10px 20px; font-size: 16px; border: 0; cursor: pointer; }
+.panel textarea { width: 100%; background: #070a0f; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font: 14px/1.5 ui-monospace, monospace; }
+.hint { color: var(--muted); text-align: center; margin-top: 30px; }
+#res { margin-top: 14px; }
+
+/* Light touch dark theme for Google's widget: this is about as far as it can be styled. */
+#res .gsc-control-cse, #res .gsc-results-wrapper-nooverlay, #res .gsc-webResult.gsc-result, #res .gsc-result .gs-webResult,
+#res .gsc-above-wrapper-area, #res .gsc-tabsArea, #res .gsc-results { background: transparent !important; border: 0 !important; }
+#res .gsc-control-cse { padding: 0 !important; font-family: inherit !important; }
+#res .gsc-webResult.gsc-result { padding: 14px 0 !important; border-bottom: 1px solid var(--border) !important; }
+#res .gs-title, #res .gs-title * { color: var(--sky) !important; font-size: 18px !important; text-decoration: none !important; }
+#res .gs-snippet, #res .gsc-result-info, #res .gs-per-result-labels, #res .gsc-orderby-label { color: var(--muted) !important; }
+#res .gs-visibleUrl, #res .gs-visibleUrl-breadcrumb, #res .gs-visibleUrl-long { color: #7dd3a8 !important; }
+#res .gsc-cursor-page { background: var(--surface) !important; color: var(--text) !important; border-radius: 8px; padding: 6px 10px !important; border: 1px solid var(--border) !important; }
+#res .gsc-cursor-current-page { background: var(--blue) !important; color: #fff !important; }
+#res .gsc-adBlock, #res .gsc-adBlockNoHeight { border-radius: 12px; }
