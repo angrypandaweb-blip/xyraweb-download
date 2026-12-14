@@ -15,7 +15,7 @@ on:
         description: 'Branch of the XyraWeb code to build'
         required: true
         default: 'main'
-  # Test builds: pushing a change to this file on a claude/ branch builds the same-named code branch (edit this line to re-run). Extras test build 1.
+  # Test builds: pushing a change to this file on a claude/ branch builds the same-named code branch (edit this line to re-run). Extras test build 2.
   push:
     branches: ['claude/**']
     paths: ['.github/workflows/android.yml']
