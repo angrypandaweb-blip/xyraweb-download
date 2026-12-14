@@ -15,9 +15,6 @@ on:
         description: 'Branch of the XyraWeb code to build'
         required: true
         default: 'main'
-  push:
-    branches: ['claude/**']
-    paths: ['.github/workflows/android.yml']
 
 permissions:
   contents: write
@@ -30,14 +27,14 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      XYRA_VERSION: ${{ inputs.version || '1.0.0' }}
+      XYRA_VERSION: ${{ inputs.version }}
       XYRA_VERSION_CODE: ${{ github.run_number }}
     steps:
       - name: Get XyraWeb code
         uses: actions/checkout@v5
         with:
           repository: angrypandaweb-blip/xyraweb
-          ref: ${{ inputs.branch || 'claude/project-thread-qsvkjz' }}
+          ref: ${{ inputs.branch }}
           token: ${{ secrets.XYRAWEB_TOKEN }}
       - uses: actions/setup-java@v5
         with:
