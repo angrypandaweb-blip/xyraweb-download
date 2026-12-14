@@ -30,3 +30,8 @@ h1 { position: relative; font-size: clamp(34px, 6vw, 60px); line-height: 1.08; l
 .help { text-align: left; max-width: 640px; margin: 28px auto 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; }
 .help summary { cursor: pointer; font-weight: 600; }
 footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 20px; border-top: 1px solid var(--border); }
+.doc { max-width: 760px; margin: 50px auto; padding: 0 20px; }
+.doc h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 6px; text-align: left; }
+.doc h2 { font-size: 22px; margin: 34px 0 8px; }
+.doc p, .doc li { color: #c9d1de; }
+footer a { color: var(--muted); }
