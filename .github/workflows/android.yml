@@ -73,8 +73,9 @@ jobs:
           name: XyraWeb-android
           path: out/*.apk
           if-no-files-found: error
+      # Only real releases (run by hand) and the Android thread's own branch publish; other test builds stay as artifacts.
       - name: Publish on the download page
-        if: env.SIGNED == 'yes'
+        if: env.SIGNED == 'yes' && (github.event_name == 'workflow_dispatch' || github.ref_name == 'claude/project-thread-qsvkjz')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android
