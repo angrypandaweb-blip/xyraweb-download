@@ -1,0 +1,108 @@
+# Builds the XyraWeb package for the Microsoft Store (.appx) from the private code and puts it
+# on the "store" release here, ready to upload in Partner Center. Separate from the normal
+# desktop builds, so it never changes the .exe/.dmg/.AppImage downloads.
+# Needs the secret XYRAWEB_TOKEN: a read-only GitHub token for angrypandaweb-blip/xyraweb.
+#
+# The three values below come from Partner Center > XyraWeb > Product identity.
+# They must match exactly, or the Store refuses the upload.
+# The package is not signed here: the Microsoft Store signs it, so Windows trusts it.
+name: Build XyraWeb for Microsoft Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number, e.g. 0.1.3 (must be higher than the last one sent to the Store)'
+        required: true
+        default: '0.1.3'
+      branch:
+        description: 'Branch of the XyraWeb code to build'
+        required: true
+        default: 'main'
+  # Test builds: pushing a change to this file or the tile images on a claude/ branch.
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/store.yml', 'store/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-build
+  cancel-in-progress: false
+
+env:
+  # Package/Identity/Name
+  STORE_IDENTITY_NAME: 'PLACEHOLDER.XyraWeb'
+  # Package/Identity/Publisher
+  STORE_PUBLISHER: 'CN=00000000-0000-0000-0000-000000000000'
+  # Package/Properties/PublisherDisplayName
+  STORE_PUBLISHER_DISPLAY_NAME: 'AnodeH'
+
+jobs:
+  appx:
+    runs-on: windows-latest
+    env:
+      XYRA_VERSION: ${{ inputs.version || '0.1.3' }}
+    steps:
+      - name: Get store images
+        uses: actions/checkout@v5
+        with:
+          path: dl
+      - name: Get XyraWeb code
+        uses: actions/checkout@v5
+        with:
+          repository: angrypandaweb-blip/xyraweb
+          token: ${{ secrets.XYRAWEB_TOKEN }}
+          ref: ${{ inputs.branch || 'main' }}
+          path: app
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Add Store settings
+        working-directory: app
+        shell: bash
+        run: |
+          mkdir -p build/appx
+          cp ../dl/store/appx/*.png build/appx/
+          npm pkg set version="$XYRA_VERSION"
+          node -e '
+            const fs = require("fs");
+            const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            p.build.appx = {
+              identityName: process.env.STORE_IDENTITY_NAME,
+              publisher: process.env.STORE_PUBLISHER,
+              publisherDisplayName: process.env.STORE_PUBLISHER_DISPLAY_NAME,
+              displayName: "XyraWeb",
+              applicationId: "XyraWeb",
+              backgroundColor: "#080E1B",
+              languages: ["en-US"],
+              artifactName: "XyraWeb-Store-${version}.${ext}"
+            };
+            fs.writeFileSync("package.json", JSON.stringify(p, null, 2));
+          '
+      - run: npm ci
+        working-directory: app
+      - name: Build Store package
+        working-directory: app
+        run: npx electron-builder --win appx --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-package
+          path: app/dist/*.appx
+          if-no-files-found: error
+      - name: Put it on the "store" release
+        # Only real builds with real Partner Center values, never test builds.
+        if: ${{ github.event_name == 'workflow_dispatch' && !startsWith(env.STORE_IDENTITY_NAME, 'PLACEHOLDER') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: store
+          name: XyraWeb for Microsoft Store
+          prerelease: true
+          make_latest: false
+          body: |
+            Upload the .appx file below in Partner Center (XyraWeb > Packages).
+            Regular downloads are at https://angrypandaweb-blip.github.io/xyraweb-download/
+          files: app/dist/*.appx
