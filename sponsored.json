@@ -5,6 +5,8 @@
     "url": "https://www.anodeh.com/products/lumina",
     "display": "anodeh.com/products/lumina",
     "text": "Calm period and pregnancy tracking: cycle phases, fertile window, week-by-week pregnancy guidance and test scanning. From R79 a month.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Flumina-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/lumina-invite-1.jpg",
     "keywords": [
       "period",
       "periods",
@@ -23,8 +25,219 @@
       "conceive",
       "trying for a baby",
       "due date",
-      "lumina"
+      "lumina",
+      "luminax"
     ],
-    "image": "https://angrypandaweb-blip.github.io/xyraweb-download/ads/lumina.svg"
+    "related": true
+  },
+  {
+    "id": "crewlyft",
+    "title": "CrewLyft: business chat for teams",
+    "url": "https://www.anodeh.com/products/crewlyft",
+    "display": "anodeh.com/products/crewlyft",
+    "text": "One place for your team’s chat, calls, meetings and tasks. R1,099 a month for 20 members.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fcrewlyft-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/crewlyft-invite-1.jpg",
+    "keywords": [
+      "team chat",
+      "business chat",
+      "slack",
+      "microsoft teams",
+      "staff",
+      "employees",
+      "office",
+      "workplace",
+      "team",
+      "crewlyft"
+    ]
+  },
+  {
+    "id": "crewlyft-drive",
+    "title": "CrewLyft Drive: fleet tracking",
+    "url": "https://www.anodeh.com/products/crewlyft-drive",
+    "display": "anodeh.com/products/crewlyft-drive",
+    "text": "Live map, trips, driver clock-in, fuel and expenses, with office chat. From R99 per vehicle a month.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fdrive-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/drive-invite-1.jpg",
+    "keywords": [
+      "fleet",
+      "vehicle tracking",
+      "drivers",
+      "driver",
+      "trucks",
+      "logistics",
+      "delivery",
+      "fuel",
+      "gps",
+      "trip log",
+      "crewlyft drive"
+    ]
+  },
+  {
+    "id": "ai-messenger",
+    "title": "Ai Messenger: smarter chat for business",
+    "url": "https://www.anodeh.com/products/ai-messenger",
+    "display": "anodeh.com/products/ai-messenger",
+    "text": "Fast, clear messaging with files and Ai drafts in the thread. A sharper WhatsApp for business. R79 a month for a family of 5.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fmessenger-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/messenger-invite-1.jpg",
+    "keywords": [
+      "whatsapp",
+      "messenger",
+      "messaging",
+      "chat app",
+      "texting",
+      "sms",
+      "telegram",
+      "signal",
+      "ai messenger"
+    ]
+  },
+  {
+    "id": "askmint",
+    "title": "AskMint: all-in-one AI workspace",
+    "url": "https://www.anodeh.com/products/askmint",
+    "display": "anodeh.com/products/askmint",
+    "text": "Chat, voice, docs, vision and images in one calm AI workspace. R489 a month, free sample to try.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Faskmint-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/askmint-invite-1.jpg",
+    "keywords": [
+      "ai",
+      "chatgpt",
+      "gpt",
+      "chatbot",
+      "gemini",
+      "copilot",
+      "artificial intelligence",
+      "ai image",
+      "ai writer",
+      "askmint"
+    ]
+  },
+  {
+    "id": "fraud-click-blocker",
+    "title": "Fraud Click Blocker for Google Ads",
+    "url": "https://www.anodeh.com/products/fraud-click-blocker",
+    "display": "anodeh.com/products/fraud-click-blocker",
+    "text": "Stop fake and wasted clicks on your Google Ads. Free with every AnodeH website.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Ffraud-real-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/fraud-real-1.jpg",
+    "keywords": [
+      "click fraud",
+      "fraud",
+      "google ads",
+      "adwords",
+      "ppc",
+      "invalid clicks",
+      "bot traffic",
+      "ad spend",
+      "fraud click blocker"
+    ]
+  },
+  {
+    "id": "aurum-designs",
+    "title": "Aurum Designs: interior design planner",
+    "url": "https://www.anodeh.com/products/aurum-designs",
+    "display": "anodeh.com/products/aurum-designs",
+    "text": "Plan rooms, budget and shopping with an assistant to help. R150 a month.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Faurum-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/aurum-invite-1.jpg",
+    "keywords": [
+      "interior",
+      "interior design",
+      "decor",
+      "home decor",
+      "furniture",
+      "renovation",
+      "renovate",
+      "kitchen",
+      "bedroom",
+      "living room",
+      "paint",
+      "aurum"
+    ]
+  },
+  {
+    "id": "rankline",
+    "title": "Rankline: automated SEO",
+    "url": "https://www.anodeh.com/products/rankline",
+    "display": "anodeh.com/products/rankline",
+    "text": "One topic in, a full SEO pack out. Get found on Google. From R450 a month, free to try.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Frankline-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/rankline-invite-1.jpg",
+    "keywords": [
+      "seo",
+      "search engine optimisation",
+      "search engine optimization",
+      "google ranking",
+      "rank",
+      "keywords",
+      "backlinks",
+      "website traffic",
+      "rankline"
+    ]
+  },
+  {
+    "id": "adline",
+    "title": "Adline: Google Ads designer",
+    "url": "https://www.anodeh.com/products/adline",
+    "display": "anodeh.com/products/adline",
+    "text": "Build Google search and display ads with live previews, then export. From R650 a month, designer free to try.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fadline-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/adline-invite-1.jpg",
+    "keywords": [
+      "google ads",
+      "advertising",
+      "advertise",
+      "adwords",
+      "marketing",
+      "ad design",
+      "display ads",
+      "facebook ads",
+      "adline"
+    ]
+  },
+  {
+    "id": "blinkabloo",
+    "title": "Blinkabloo: kid-safe monster hunts",
+    "url": "https://www.anodeh.com/products/blinkabloo",
+    "display": "anodeh.com/products/blinkabloo",
+    "text": "Camera play, cards, stories and sounds with Bloo. Free and no ads.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fblinkabloo-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/blinkabloo-invite-1.jpg",
+    "keywords": [
+      "kids",
+      "kids games",
+      "children",
+      "child",
+      "games for kids",
+      "toddler",
+      "family games",
+      "pokemon",
+      "blinkabloo"
+    ]
+  },
+  {
+    "id": "bluehour",
+    "title": "BlueHour: wellness companion",
+    "url": "https://www.anodeh.com/products/bluehour",
+    "display": "anodeh.com/products/bluehour",
+    "text": "Sober days, habits, training, food and an AI coach in one calm place. R89 a month.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fbluehour-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/bluehour-invite-1.jpg",
+    "keywords": [
+      "sober",
+      "sobriety",
+      "quit drinking",
+      "alcohol",
+      "habits",
+      "habit tracker",
+      "gym",
+      "workout",
+      "fitness",
+      "wellness",
+      "diet",
+      "bluehour"
+    ]
   }
 ]
