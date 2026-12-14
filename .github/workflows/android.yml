@@ -1,8 +1,7 @@
 # Builds the XyraWeb Android app (APK) from the private code and publishes it on the
 # "android" release here, which the download page links to. Separate from the desktop builds.
 # Needs the secret XYRAWEB_TOKEN: a read-only GitHub token for angrypandaweb-blip/xyraweb.
-# Signing needs the secrets ANDROID_KEYSTORE (the key file as base64) and ANDROID_KEY_PASSWORD.
-# Without them the APK is built unsigned (as a test) and not published.
+# The APK is signed with the key in the private repo (android/signing). Unsigned builds are not published.
 name: Build XyraWeb for Android
 
 on:
@@ -47,7 +46,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.14.3'
-      - name: Get signing key
+      - name: Signing key from secrets (optional, overrides the key in the private repo)
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -56,9 +55,6 @@ jobs:
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/xyraweb.jks"
             echo "XYRA_KEYSTORE=$RUNNER_TEMP/xyraweb.jks" >> "$GITHUB_ENV"
             echo "XYRA_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
-            echo "SIGNED=yes" >> "$GITHUB_ENV"
-          else
-            echo "::warning::No signing key secrets yet, building an unsigned test APK"
           fi
       - name: Build APK
         run: gradle -p android assembleRelease --no-daemon --stacktrace
@@ -66,8 +62,8 @@ jobs:
         run: |
           BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
-          "$BT/aapt2" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdk|application-debuggable" || true
-          if [ "$SIGNED" = yes ]; then "$BT/apksigner" verify --verbose "$APK" | head -6; fi
+          "$BT/aapt2" dump badging "$APK" | grep -iE "package:|sdkVersion|debuggable" || true
+          if "$BT/apksigner" verify --verbose "$APK" | head -6; then echo "SIGNED=yes" >> "$GITHUB_ENV"; else echo "::warning::APK is not signed, not publishing"; fi
           mkdir -p out
           cp "$APK" out/XyraWeb-android.apk
           cp "$APK" "out/XyraWeb-$XYRA_VERSION.apk"
