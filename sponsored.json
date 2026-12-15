@@ -1,7 +1,7 @@
 [
   {
     "id": "lumina",
-    "title": "Lumina: period and pregnancy tracker",
+    "title": "LuminaX: period and pregnancy tracker",
     "url": "https://www.anodeh.com/products/lumina",
     "display": "anodeh.com/products/lumina",
     "text": "Calm period and pregnancy tracking: cycle phases, fertile window, week-by-week pregnancy guidance and test scanning. From R79 a month.",
@@ -238,6 +238,98 @@
       "wellness",
       "diet",
       "bluehour"
+    ]
+  },
+  {
+    "id": "rekon",
+    "title": "Rekon Accounting: books, quotes and invoices",
+    "url": "https://www.anodeh.com/products/rekon",
+    "display": "anodeh.com/products/rekon",
+    "text": "ZAR and VAT accounting for SA businesses. Quotes and invoices pull prices from your website, plus payroll and a client portal. R225 a month, 14 days free.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Frekon-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/rekon-invite-1.jpg",
+    "keywords": [
+      "accounting",
+      "accountant",
+      "bookkeeping",
+      "invoice",
+      "invoices",
+      "invoicing",
+      "quote",
+      "quotes",
+      "quotation",
+      "vat",
+      "payroll",
+      "sage",
+      "xero",
+      "quickbooks",
+      "rekon"
+    ]
+  },
+  {
+    "id": "forgeh",
+    "title": "ForgeH: turn your website into an app",
+    "url": "https://www.anodeh.com/products/forgeh",
+    "display": "anodeh.com/products/forgeh",
+    "text": "Audit your site and export an installable web app plus Google Play, Microsoft, iOS and Quest store packs. From R299 a month, free to try.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fforgeh-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/forgeh-invite-1.jpg",
+    "keywords": [
+      "pwa",
+      "progressive web app",
+      "web app",
+      "app store",
+      "play store",
+      "publish app",
+      "website to app",
+      "twa",
+      "msix",
+      "forgeh"
+    ]
+  },
+  {
+    "id": "kraalnet",
+    "title": "KraalNet: farm watch SOS and farm records",
+    "url": "https://www.anodeh.com/products/kraalnet",
+    "display": "anodeh.com/products/kraalnet",
+    "text": "Hold SOS to warn the nearest farms, even without signal. Wages, spray books and stock records too. SOS free forever, family of 4 R89 a month.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fkraalnet-invite-1.jpg&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/kraalnet-invite-1.jpg",
+    "keywords": [
+      "farm",
+      "farmer",
+      "farming",
+      "farm attack",
+      "farm security",
+      "sos",
+      "panic button",
+      "neighbourhood watch",
+      "livestock",
+      "spray records",
+      "farm wages",
+      "kraalnet"
+    ]
+  },
+  {
+    "id": "whodat",
+    "title": "WhoDat: caller ID and spam blocker",
+    "url": "https://www.anodeh.com/products/whodat",
+    "display": "anodeh.com/products/whodat",
+    "text": "Know who’s calling before you answer. Says the caller out loud, flags spam calls and scam texts, and keeps your contacts on your phone. Free.",
+    "image": "https://www.anodeh.com/_next/image?url=%2Fproducts%2Fwhodat-welcome.webp&w=384&q=75",
+    "imageFull": "https://www.anodeh.com/products/whodat-welcome.webp",
+    "keywords": [
+      "caller id",
+      "truecaller",
+      "spam calls",
+      "spam call",
+      "scam",
+      "scam calls",
+      "block number",
+      "unknown number",
+      "who called",
+      "robocall",
+      "whodat"
     ]
   }
 ]
